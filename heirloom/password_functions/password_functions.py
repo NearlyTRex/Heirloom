@@ -54,6 +54,9 @@ def get_encryption_key():
 
 def encrypt_password(password):
     key = get_encryption_key()
+    if not key:
+        set_encryption_key()
+        key = get_encryption_key()
     f = Fernet(key)
     token = f.encrypt(password.encode('utf-8'))
     return token
