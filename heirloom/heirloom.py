@@ -13,9 +13,14 @@ from .path_functions import *
 from .integrations import build_wine_command
 
 
+# The API rejects the requests library's default User-Agent with 403 Forbidden
+USER_AGENT = 'Heirloom (+https://github.com/HeirloomGM/heirloom-gm)'
+
+
 class Heirloom(object):
     def __init__(self, user, password, base_install_dir, **kwargs) -> None:
         self._session = requests.Session()
+        self._session.headers['User-Agent'] = USER_AGENT
         self._request_timeout = kwargs.get('request_timeout', 30)
         self._encoded_password = base64.b64encode(f'{user}:{password}'.encode('utf-8')).decode('utf-8')
         self._headers = {
